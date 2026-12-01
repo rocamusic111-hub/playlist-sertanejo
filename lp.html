@@ -1,0 +1,206 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sertanejo para o fim de ano 🔥</title>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1675025777337066');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1675025777337066&ev=PageView&noscript=1"></noscript>
+
+<style>
+:root {
+  --accent: #1DB954;
+  --ease: cubic-bezier(.4,0,.2,1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px;
+}
+
+/* blurred bg */
+.bg-layer {
+  position: fixed;
+  inset: -60px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(60px) brightness(.18) saturate(1.6);
+  opacity: 0;
+  transition: opacity .9s var(--ease);
+  pointer-events: none;
+}
+.bg-layer.on { opacity: 1; }
+
+/* cover */
+.cover-wrap {
+  position: relative;
+  width: min(280px, 72vw);
+  height: min(280px, 72vw);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,.8);
+  margin-bottom: 32px;
+  flex-shrink: 0;
+}
+.cover-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .7s var(--ease);
+}
+.cover-slide.on { opacity: 1; }
+.cover-slide img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* content */
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 360px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+  text-align: center;
+  margin-bottom: 28px;
+  line-height: 1.2;
+}
+
+.spotify-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #000;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 17px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  box-shadow: 0 8px 28px rgba(29,185,84,.4);
+  transition: transform .15s, background .15s, box-shadow .15s;
+}
+.spotify-btn:hover {
+  background: #1ed760;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(29,185,84,.5);
+}
+.spotify-btn:active { transform: scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-slide, .bg-layer { transition: none; }
+}
+</style>
+
+<div id="bgs"></div>
+
+<div class="content">
+  <div class="cover-wrap" id="mainCover"></div>
+  <div class="label">Playlist</div>
+  <div class="title">Sertanejo para o fim de ano 🔥</div>
+  <button class="spotify-btn" id="cta">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.371-.721.49-1.101.241-3.021-1.858-6.832-2.278-11.322-1.237-.422.1-.851-.16-.961-.58-.1-.422.16-.851.58-.961 4.91-1.121 9.12-.641 12.521 1.421.38.241.49.721.241 1.101zm1.47-3.27c-.301.459-.921.6-1.381.3-3.46-2.13-8.73-2.75-12.82-1.5-.5.15-1.03-.13-1.18-.62-.15-.5.13-1.03.62-1.18 4.68-1.42 10.491-.73 14.461 1.72.459.3.6.921.3 1.381zm.129-3.4c-4.15-2.46-10.98-2.69-14.941-1.49-.6.18-1.23-.16-1.41-.76-.18-.6.16-1.23.76-1.41C7.86 5.37 15.3 5.64 20.04 8.46c.54.32.72 1.02.4 1.56-.32.541-1.021.721-1.561.4z"/>
+    </svg>
+    Ouvir no Spotify
+  </button>
+</div>
+
+<script>
+const SPOTIFY = 'https://open.spotify.com/playlist/6XazLFW7AYapfIUSlSRgi2?si=a5c46ba99fb24e4d';
+
+const tracks = [
+  { img:'1.jpg', name:'Mega Hair',            artist:'Netto Brito & Luan Pereira',     id:'mega_hair' },
+  { img:'2.jpg', name:'Postinho de Gasolina',  artist:'João Gustavo & Murilo, Grelo',   id:'postinho_gasolina' },
+  { img:'3.jpg', name:'Flash',                artist:'Hugo e Guilherme & Zé Vaqueiro', id:'flash' },
+  { img:'4.jpg', name:'Pós',                  artist:'Felipe & Rodrigo',               id:'pos' },
+];
+
+let cur = 0, timer;
+
+const bgsEl   = document.getElementById('bgs');
+const coverEl = document.getElementById('mainCover');
+
+tracks.forEach((t, i) => {
+  const bg = document.createElement('div');
+  bg.className = 'bg-layer' + (i === 0 ? ' on' : '');
+  bg.style.backgroundImage = `url('${t.img}')`;
+  bgsEl.appendChild(bg);
+
+  const sl = document.createElement('div');
+  sl.className = 'cover-slide' + (i === 0 ? ' on' : '');
+  sl.innerHTML = `<img src="${t.img}" alt="${t.name}" loading="${i===0?'eager':'lazy'}">`;
+  coverEl.appendChild(sl);
+});
+
+function goTo(idx) {
+  const slides = coverEl.querySelectorAll('.cover-slide');
+  const bgs    = bgsEl.querySelectorAll('.bg-layer');
+  slides[cur].classList.remove('on');
+  bgs[cur].classList.remove('on');
+  cur = idx;
+  slides[cur].classList.add('on');
+  bgs[cur].classList.add('on');
+}
+
+timer = setInterval(() => goTo((cur + 1) % tracks.length), 4500);
+
+function fireSpotify() {
+  const t = tracks[cur];
+  if (typeof fbq === 'function') {
+    fbq('trackCustom', 'SpotifyClick', {
+      cover_id:    t.id,
+      cover_name:  t.name,
+      cover_index: cur + 1,
+      artist:      t.artist,
+      version:     'B',
+    });
+  }
+  setTimeout(() => { window.location.href = SPOTIFY; }, 350);
+}
+
+document.getElementById('cta').addEventListener('click', fireSpotify);
+</script>
