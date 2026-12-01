@@ -2,9 +2,9 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 
-<!-- Meta Pixel — substitua SEU_PIXEL_ID pelo seu Pixel ID real -->
+<!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -18,12 +18,14 @@ fbq('track','PageView');
 src="https://www.facebook.com/tr?id=1675025777337066&ev=PageView&noscript=1"></noscript>
 
 <style>
-/* ── tokens ── */
 :root {
   --accent: #1DB954;
+  --accent-dim: rgba(29,185,84,.15);
+  --bg: #0a0a0a;
+  --surface: rgba(255,255,255,.05);
+  --border: rgba(255,255,255,.08);
   --fg: #fff;
-  --fg-muted: rgba(255,255,255,.58);
-  --cover-sz: min(300px, 82vw);
+  --fg-muted: rgba(255,255,255,.55);
   --ease: cubic-bezier(.4,0,.2,1);
   color-scheme: dark;
 }
@@ -32,227 +34,410 @@ src="https://www.facebook.com/tr?id=1675025777337066&ev=PageView&noscript=1"></n
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
-  background: #060606;
+  background: var(--bg);
   color: var(--fg);
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding-top:    env(safe-area-inset-top, 0px);
+  overflow-x: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  padding-left:   max(16px, env(safe-area-inset-left, 0px));
-  padding-right:  max(16px, env(safe-area-inset-right, 0px));
+  padding-left:  max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
 }
 
-/* blurred ambient backgrounds */
-.bg {
+/* blurred bg */
+.bg-layer {
   position: fixed;
   inset: -60px;
   background-size: cover;
   background-position: center;
-  filter: blur(55px) brightness(.2) saturate(1.9);
+  filter: blur(60px) brightness(.18) saturate(1.6);
   opacity: 0;
   transition: opacity .9s var(--ease);
-  will-change: opacity;
   pointer-events: none;
+  will-change: opacity;
 }
-.bg.on { opacity: 1; }
+.bg-layer.on { opacity: 1; }
 
-/* page layout */
-.page {
+/* ── playlist wrapper ── */
+.playlist {
   position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 100px; /* space for sticky button */
+}
+
+/* ── header ── */
+.header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
-  padding-block: 52px;
-  width: 100%;
-  max-width: 380px;
+  gap: 16px;
+  padding: 36px 24px 24px;
 }
 
-/* ── cover carousel ── */
 .cover-wrap {
   position: relative;
-  width: var(--cover-sz);
-  height: var(--cover-sz);
-  filter: drop-shadow(0 28px 56px rgba(0,0,0,.75));
+  width: 180px;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,.7);
+  flex-shrink: 0;
 }
-.slide {
+.cover-slide {
   position: absolute;
   inset: 0;
-  border-radius: 18px;
-  overflow: hidden;
   opacity: 0;
-  transform: scale(.93);
-  transition: opacity .7s var(--ease), transform .7s var(--ease);
-  will-change: opacity, transform;
+  transition: opacity .7s var(--ease);
+  will-change: opacity;
 }
-.slide.on { opacity: 1; transform: scale(1); }
-.slide img {
+.cover-slide.on { opacity: 1; }
+.cover-slide img {
   width: 100%; height: 100%;
   object-fit: cover;
   display: block;
-  user-select: none;
   pointer-events: none;
-  -webkit-user-drag: none;
+  user-select: none;
 }
 
-/* ── track info ── */
-.info { text-align: center; display: flex; flex-direction: column; gap: 6px; }
-.name {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(17px, 5vw, 21px);
-  font-weight: 900;
+.playlist-info {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.playlist-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.playlist-title {
+  font-size: 22px;
+  font-weight: 700;
   letter-spacing: -.3px;
-  line-height: 1.15;
-  text-wrap: balance;
-  transition: opacity .25s;
 }
-.artist {
-  font-size: 13.5px;
+.playlist-meta {
+  font-size: 13px;
   color: var(--fg-muted);
-  font-weight: 500;
-  transition: opacity .25s;
 }
 
-/* ── dots ── */
-.dots { display: flex; align-items: center; gap: 7px; }
-.dot {
-  width: 6px; height: 6px;
-  border-radius: 3px;
-  background: rgba(255,255,255,.22);
-  border: none;
+/* ── divider ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0 24px;
+}
+
+/* ── track list ── */
+.tracklist {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
   cursor: pointer;
-  padding: 0;
-  transition: width .3s ease, background .3s ease;
+  border-radius: 0;
+  transition: background .15s;
+  position: relative;
 }
-.dot.on { width: 24px; background: var(--accent); border-radius: 3px; }
-.dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.track:hover { background: rgba(255,255,255,.04); }
+.track.active { background: var(--accent-dim); }
 
-/* ── Spotify button ── */
-.btn {
+.track-num {
+  width: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--fg-muted);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.track.active .track-num { display: none; }
+
+/* equalizer animation */
+.eq {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  width: 20px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.track.active .eq { display: flex; }
+.eq-bar {
+  width: 3px;
+  background: var(--accent);
+  border-radius: 1px;
+  animation: eq-bounce var(--d, .8s) ease-in-out infinite alternate;
+}
+.eq-bar:nth-child(1) { --d: .7s; height: 60%; }
+.eq-bar:nth-child(2) { --d: .5s; height: 100%; }
+.eq-bar:nth-child(3) { --d: .9s; height: 40%; }
+.eq-bar:nth-child(4) { --d: .6s; height: 80%; }
+
+@keyframes eq-bounce {
+  from { transform: scaleY(.3); }
+  to   { transform: scaleY(1); }
+}
+
+.track-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.track-thumb img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.track-name {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color .2s;
+}
+.track.active .track-name { color: var(--accent); }
+.track-artist {
+  font-size: 12.5px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── sticky Spotify button ── */
+.sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 16px 24px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, rgba(10,10,10,1) 60%, transparent);
+}
+
+.spotify-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   background: var(--accent);
   color: #000;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 15px;
-  font-weight: 800;
-  letter-spacing: .2px;
-  padding: 15px 34px;
+  font-weight: 700;
+  padding: 15px 36px;
   border-radius: 50px;
   text-decoration: none;
   cursor: pointer;
   box-shadow: 0 6px 24px rgba(29,185,84,.4);
-  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+  transition: transform .15s, background .15s, box-shadow .15s;
+  width: 100%;
+  max-width: 360px;
+  justify-content: center;
 }
-.btn:hover {
+.spotify-btn:hover {
   background: #1ed760;
   transform: translateY(-2px);
   box-shadow: 0 10px 32px rgba(29,185,84,.5);
 }
-.btn:active { transform: scale(.97); }
-.btn svg { flex-shrink: 0; }
+.spotify-btn:active { transform: scale(.97); }
+
+/* mostrar mais */
+.show-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 4px 24px 20px;
+}
+.show-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg-muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  transition: color .15s, border-color .15s, background .15s;
+}
+.show-more:hover {
+  color: var(--fg);
+  border-color: rgba(255,255,255,.2);
+  background: rgba(255,255,255,.05);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .slide, .bg, .dot, .name, .artist { transition: none; }
+  .cover-slide, .bg-layer, .eq-bar { transition: none; animation: none; }
 }
 </style>
 
+<!-- blurred backgrounds -->
 <div id="bgs"></div>
 
-<main class="page">
-  <div class="cover-wrap" id="wrap"></div>
-
-  <div class="info">
-    <div class="name"   id="cname"></div>
-    <div class="artist" id="cartist"></div>
+<div class="playlist">
+  <!-- header -->
+  <div class="header">
+    <div class="cover-wrap" id="mainCover"></div>
+    <div class="playlist-info">
+      <div class="playlist-label">Playlist</div>
+      <div class="playlist-title">Sertanejo 🔥</div>
+      <div class="playlist-meta">4 músicas • Ouça agora no Spotify</div>
+    </div>
   </div>
 
-  <div class="dots" id="dots"></div>
+  <div class="divider"></div>
 
-  <a class="btn" id="cta" href="#" role="button">
+  <!-- track list -->
+  <div class="tracklist" id="tracklist"></div>
+
+  <!-- mostrar mais -->
+  <div class="show-more-wrap">
+    <a class="show-more" id="showMore" href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.371-.721.49-1.101.241-3.021-1.858-6.832-2.278-11.322-1.237-.422.1-.851-.16-.961-.58-.1-.422.16-.851.58-.961 4.91-1.121 9.12-.641 12.521 1.421.38.241.49.721.241 1.101zm1.47-3.27c-.301.459-.921.6-1.381.3-3.46-2.13-8.73-2.75-12.82-1.5-.5.15-1.03-.13-1.18-.62-.15-.5.13-1.03.62-1.18 4.68-1.42 10.491-.73 14.461 1.72.459.3.6.921.3 1.381zm.129-3.4c-4.15-2.46-10.98-2.69-14.941-1.49-.6.18-1.23-.16-1.41-.76-.18-.6.16-1.23.76-1.41C7.86 5.37 15.3 5.64 20.04 8.46c.54.32.72 1.02.4 1.56-.32.541-1.021.721-1.561.4z"/>
+      </svg>
+      Ver playlist completa no Spotify
+    </a>
+  </div>
+</div>
+
+<!-- sticky bottom bar -->
+<div class="sticky-bar">
+  <a class="spotify-btn" id="cta" href="#" role="button">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.371-.721.49-1.101.241-3.021-1.858-6.832-2.278-11.322-1.237-.422.1-.851-.16-.961-.58-.1-.422.16-.851.58-.961 4.91-1.121 9.12-.641 12.521 1.421.38.241.49.721.241 1.101zm1.47-3.27c-.301.459-.921.6-1.381.3-3.46-2.13-8.73-2.75-12.82-1.5-.5.15-1.03-.13-1.18-.62-.15-.5.13-1.03.62-1.18 4.68-1.42 10.491-.73 14.461 1.72.459.3.6.921.3 1.381zm.129-3.4c-4.15-2.46-10.98-2.69-14.941-1.49-.6.18-1.23-.16-1.41-.76-.18-.6.16-1.23.76-1.41C7.86 5.37 15.3 5.64 20.04 8.46c.54.32.72 1.02.4 1.56-.32.541-1.021.721-1.561.4z"/>
     </svg>
     Ouvir no Spotify
   </a>
-</main>
+</div>
 
 <script>
 const SPOTIFY = 'https://open.spotify.com/playlist/6XazLFW7AYapfIUSlSRgi2?si=a5c46ba99fb24e4d';
 
 const tracks = [
-  { img:'1.jpg', name:'Mega Hair',                artist:'Netto Brito & Luan Pereira',      id:'mega_hair' },
-  { img:'2.jpg', name:'Postinho de Gasolina',      artist:'João Gustavo & Murilo, Grelo',    id:'postinho_gasolina' },
-  { img:'3.jpg', name:'Flash',                     artist:'Hugo e Guilherme & Zé Vaqueiro',  id:'flash' },
-  { img:'4.jpg', name:'Pós',                       artist:'Felipe & Rodrigo',                id:'pos' },
+  { img:'1.jpg', name:'Mega Hair',           artist:'Netto Brito & Luan Pereira',     id:'mega_hair' },
+  { img:'2.jpg', name:'Postinho de Gasolina', artist:'João Gustavo & Murilo, Grelo',   id:'postinho_gasolina' },
+  { img:'3.jpg', name:'Flash',               artist:'Hugo e Guilherme & Zé Vaqueiro', id:'flash' },
+  { img:'4.jpg', name:'Pós',                 artist:'Felipe & Rodrigo',               id:'pos' },
 ];
 
 let cur = 0, timer;
 
 const bgsEl    = document.getElementById('bgs');
-const wrapEl   = document.getElementById('wrap');
-const dotsEl   = document.getElementById('dots');
-const nameEl   = document.getElementById('cname');
-const artistEl = document.getElementById('cartist');
+const coverEl  = document.getElementById('mainCover');
+const listEl   = document.getElementById('tracklist');
 
+// Build blurred bg layers
 tracks.forEach((t, i) => {
   const bg = document.createElement('div');
-  bg.className = 'bg';
+  bg.className = 'bg-layer' + (i === 0 ? ' on' : '');
   bg.style.backgroundImage = `url('${t.img}')`;
   bgsEl.appendChild(bg);
+});
 
+// Build main cover slides
+tracks.forEach((t, i) => {
   const sl = document.createElement('div');
-  sl.className = 'slide';
+  sl.className = 'cover-slide' + (i === 0 ? ' on' : '');
   sl.innerHTML = `<img src="${t.img}" alt="${t.name}" loading="${i===0?'eager':'lazy'}">`;
-  wrapEl.appendChild(sl);
+  coverEl.appendChild(sl);
+});
 
-  const d = document.createElement('button');
-  d.className = 'dot';
-  d.setAttribute('aria-label', t.name);
-  d.addEventListener('click', () => goTo(i, true));
-  dotsEl.appendChild(d);
+// Build track rows
+tracks.forEach((t, i) => {
+  const row = document.createElement('div');
+  row.className = 'track' + (i === 0 ? ' active' : '');
+  row.innerHTML = `
+    <div class="track-num">${i + 1}</div>
+    <div class="eq">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+    <div class="track-thumb">
+      <img src="${t.img}" alt="${t.name}" loading="lazy">
+    </div>
+    <div class="track-info">
+      <div class="track-name">${t.name}</div>
+      <div class="track-artist">${t.artist}</div>
+    </div>
+  `;
+  row.addEventListener('click', () => fireSpotify(t));
+  listEl.appendChild(row);
 });
 
 function goTo(idx, reset) {
-  const slides = wrapEl.querySelectorAll('.slide');
-  const bgs    = bgsEl.querySelectorAll('.bg');
-  const dots   = dotsEl.querySelectorAll('.dot');
+  const slides = coverEl.querySelectorAll('.cover-slide');
+  const bgs    = bgsEl.querySelectorAll('.bg-layer');
+  const rows   = listEl.querySelectorAll('.track');
 
   slides[cur].classList.remove('on');
   bgs[cur].classList.remove('on');
-  dots[cur].classList.remove('on');
+  rows[cur].classList.remove('active');
 
   cur = idx;
   slides[cur].classList.add('on');
   bgs[cur].classList.add('on');
-  dots[cur].classList.add('on');
-  nameEl.textContent   = tracks[cur].name;
-  artistEl.textContent = tracks[cur].artist;
+  rows[cur].classList.add('active');
+
+  // scroll active row into view gently
+  rows[cur].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
   if (reset) { clearInterval(timer); timer = setInterval(next, 4500); }
 }
 
 function next() { goTo((cur + 1) % tracks.length); }
 
-goTo(0);
 timer = setInterval(next, 4500);
 
-document.getElementById('cta').addEventListener('click', e => {
-  e.preventDefault();
-  const t = tracks[cur];
+function fireSpotify(t) {
   if (typeof fbq === 'function') {
     fbq('trackCustom', 'SpotifyClick', {
       cover_id:    t.id,
       cover_name:  t.name,
-      cover_index: cur + 1,
+      cover_index: tracks.indexOf(t) + 1,
       artist:      t.artist,
     });
   }
   setTimeout(() => { window.location.href = SPOTIFY; }, 350);
+}
+
+// Botão principal
+document.getElementById('cta').addEventListener('click', e => {
+  e.preventDefault();
+  fireSpotify(tracks[cur]);
+});
+
+// Botão "mostrar mais"
+document.getElementById('showMore').addEventListener('click', e => {
+  e.preventDefault();
+  fireSpotify(tracks[cur]);
 });
 </script>
