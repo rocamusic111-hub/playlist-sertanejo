@@ -330,7 +330,7 @@ body {
     <div class="playlist-info">
       <div class="playlist-label">Playlist</div>
       <div class="playlist-title">Sertanejo para o fim de ano 🔥</div>
-      <div class="playlist-meta">4 músicas • Ouça agora no Spotify</div>
+      <div class="playlist-meta">30 músicas • Ouça agora no Spotify</div>
     </div>
   </div>
 
@@ -364,10 +364,36 @@ body {
 const SPOTIFY = 'https://open.spotify.com/playlist/6XazLFW7AYapfIUSlSRgi2?si=a5c46ba99fb24e4d';
 
 const tracks = [
-  { img:'1.jpg', name:'Mega Hair',           artist:'Netto Brito & Luan Pereira',     id:'mega_hair' },
-  { img:'2.jpg', name:'Postinho de Gasolina', artist:'João Gustavo & Murilo, Grelo',   id:'postinho_gasolina' },
-  { img:'3.jpg', name:'Flash',               artist:'Hugo e Guilherme & Zé Vaqueiro', id:'flash' },
-  { img:'4.jpg', name:'Pós',                 artist:'Felipe & Rodrigo',               id:'pos' },
+  { img:'1.jpg', name:'Mega Hair',              artist:'Netto Brito & Luan Pereira',          id:'mega_hair' },
+  { img:'2.jpg', name:'Postinho de Gasolina',   artist:'João Gustavo & Murilo, Grelo',        id:'postinho_gasolina' },
+  { img:'3.jpg', name:'Flash',                  artist:'Hugo e Guilherme & Zé Vaqueiro',      id:'flash' },
+  { img:'4.jpg', name:'Pós',                    artist:'Felipe & Rodrigo',                    id:'pos' },
+  { img:'1.jpg', name:'Pagode do Vovô',          artist:'Zé Neto & Cristiano',                 id:'pagode_vovo' },
+  { img:'2.jpg', name:'Cowboy Cantor',           artist:'Ana Castela & Gustavo Mioto',         id:'cowboy_cantor' },
+  { img:'3.jpg', name:'Coração Cachorro',        artist:'Nattan',                              id:'coracao_cachorro' },
+  { img:'4.jpg', name:'Meu Pedaço de Pecado',   artist:'João Gomes',                          id:'meu_pedaco' },
+  { img:'1.jpg', name:'Dois Tristes',            artist:'Hugo e Guilherme',                    id:'dois_tristes' },
+  { img:'2.jpg', name:'Penhasco 2.0',            artist:'Gustavo Mioto & Marília Mendonça',    id:'penhasco' },
+  { img:'3.jpg', name:'Fui Fácil',               artist:'Vitor Fernandes',                     id:'fui_facil' },
+  { img:'4.jpg', name:'Fique',                   artist:'Nattan & Gustavo Mioto',              id:'fique' },
+  { img:'1.jpg', name:'Chama Ela',               artist:'Zé Neto & Cristiano',                 id:'chama_ela' },
+  { img:'2.jpg', name:'Hoje Eu Tô',              artist:'Zé Felipe',                           id:'hoje_eu_to' },
+  { img:'3.jpg', name:'Beber de Graça',          artist:'Henrique & Juliano',                  id:'beber_graca' },
+  { img:'4.jpg', name:'Largado às Traças',       artist:'Zé Neto & Cristiano',                 id:'largado_tracas' },
+  { img:'1.jpg', name:'Bem Que Se Quis',         artist:'Gustavo Mioto, Humberto & Ronaldo',   id:'bem_que_se_quis' },
+  { img:'2.jpg', name:'Recaídas',                artist:'Matheus & Kauan',                     id:'recaidas' },
+  { img:'3.jpg', name:'Atitude',                 artist:'Henrique & Juliano',                  id:'atitude' },
+  { img:'4.jpg', name:'Pode Ser',                artist:'Hugo e Guilherme',                    id:'pode_ser' },
+  { img:'1.jpg', name:'Volta Comigo',            artist:'Luan Pereira & Netto Brito',          id:'volta_comigo' },
+  { img:'2.jpg', name:'Escrito nas Estrelas',    artist:'Zé Felipe',                           id:'escrito_estrelas' },
+  { img:'3.jpg', name:'Coração Bobo',            artist:'Diego & Victor Hugo',                 id:'coracao_bobo' },
+  { img:'4.jpg', name:'Galopa',                  artist:'Gustavo Mioto',                       id:'galopa' },
+  { img:'1.jpg', name:'Pisa na Bola',            artist:'Zé Vaqueiro & Pedro Sampaio',         id:'pisa_bola' },
+  { img:'2.jpg', name:'Amor de Verdade',         artist:'Gustavo Mioto',                       id:'amor_verdade' },
+  { img:'3.jpg', name:'Toca Minha Viola',        artist:'Luan Santana',                        id:'toca_minha_viola' },
+  { img:'4.jpg', name:'Inversão de Papéis',      artist:'João Gustavo & Murilo',               id:'inversao_papeis' },
+  { img:'1.jpg', name:'Não Vai Embora',          artist:'Luan Santana',                        id:'nao_vai_embora' },
+  { img:'2.jpg', name:'Bença',                   artist:'Henrique & Diego',                    id:'benca' },
 ];
 
 let cur = 0, timer;
@@ -376,16 +402,16 @@ const bgsEl    = document.getElementById('bgs');
 const coverEl  = document.getElementById('mainCover');
 const listEl   = document.getElementById('tracklist');
 
-// Build blurred bg layers
-tracks.forEach((t, i) => {
+// Build blurred bg layers (only 4 covers)
+tracks.slice(0, 4).forEach((t, i) => {
   const bg = document.createElement('div');
   bg.className = 'bg-layer' + (i === 0 ? ' on' : '');
   bg.style.backgroundImage = `url('${t.img}')`;
   bgsEl.appendChild(bg);
 });
 
-// Build main cover slides
-tracks.forEach((t, i) => {
+// Build main cover slides (only 4 covers)
+tracks.slice(0, 4).forEach((t, i) => {
   const sl = document.createElement('div');
   sl.className = 'cover-slide' + (i === 0 ? ' on' : '');
   sl.innerHTML = `<img src="${t.img}" alt="${t.name}" loading="${i===0?'eager':'lazy'}">`;
@@ -441,7 +467,7 @@ function goTo(idx, reset) {
   if (reset) { clearInterval(timer); timer = setInterval(next, 4500); }
 }
 
-function next() { goTo((cur + 1) % tracks.length); }
+function next() { goTo((cur + 1) % 4); }
 
 timer = setInterval(next, 4500);
 
