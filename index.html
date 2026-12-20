@@ -1,6 +1,10 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Playlist Sertanejo</title>
+<title>Verãonejo — playlist sertaneja para o fim de ano | Roça Music</title>
+<meta name="description" content="Verãonejo: playlist com os sertanejos do fim de ano, montada pela Roça Music. Veja a lista de músicas e ouça no Spotify.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -20,19 +24,16 @@ src="https://www.facebook.com/tr?id=1675025777337066&ev=PageView&noscript=1"></n
 
 <style>
 :root {
-  --accent: #1DB954;
-  --accent-dim: rgba(29,185,84,.15);
-  --bg: #0a0a0a;
+  --accent: #F2A93B;          /* cor da Roça Music */
+  --bg: #0d0b09;
   --surface: rgba(255,255,255,.05);
-  --border: rgba(255,255,255,.08);
+  --border: rgba(255,255,255,.09);
   --fg: #fff;
-  --fg-muted: rgba(255,255,255,.55);
+  --fg-muted: rgba(255,255,255,.6);
   --ease: cubic-bezier(.4,0,.2,1);
   color-scheme: dark;
 }
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
-
 body {
   font-family: 'Inter', system-ui, sans-serif;
   background: var(--bg);
@@ -42,431 +43,215 @@ body {
   flex-direction: column;
   align-items: center;
   overflow-x: hidden;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  padding-left:  max(0px, env(safe-area-inset-left, 0px));
-  padding-right: max(0px, env(safe-area-inset-right, 0px));
+  line-height: 1.5;
 }
-
-/* blurred bg */
 .bg-layer {
-  position: fixed;
-  inset: -60px;
-  background-size: cover;
-  background-position: center;
-  filter: blur(60px) brightness(.18) saturate(1.6);
-  opacity: 0;
-  transition: opacity .9s var(--ease);
+  position: fixed; inset: -60px;
+  background-size: cover; background-position: center;
+  filter: blur(60px) brightness(.16) saturate(1.4);
+  opacity: 0; transition: opacity .9s var(--ease);
   pointer-events: none;
-  will-change: opacity;
 }
 .bg-layer.on { opacity: 1; }
 
-/* ── playlist wrapper ── */
-.playlist {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 480px;
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 100px; /* space for sticky button */
+main {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 520px;
+  padding: 36px 24px 120px;
+  display: flex; flex-direction: column; gap: 28px;
 }
-
-/* ── header ── */
-.header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 36px 24px 24px;
-}
-
+.header { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 .cover-wrap {
-  position: relative;
-  width: 180px;
-  height: 180px;
-  border-radius: 12px;
-  overflow: hidden;
+  position: relative; width: 190px; height: 190px;
+  border-radius: 12px; overflow: hidden;
   box-shadow: 0 20px 50px rgba(0,0,0,.7);
-  flex-shrink: 0;
 }
-.cover-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity .7s var(--ease);
-  will-change: opacity;
-}
+.cover-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease); }
 .cover-slide.on { opacity: 1; }
-.cover-slide img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  display: block;
-  pointer-events: none;
-  user-select: none;
-}
+.cover-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.brand { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+h1 { font-size: 26px; font-weight: 700; letter-spacing: -.3px; line-height: 1.2; }
+.sub { font-size: 14px; color: var(--fg-muted); }
 
-.playlist-info {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.about {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 20px; font-size: 14.5px; color: rgba(255,255,255,.85);
 }
-.playlist-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.playlist-title {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -.3px;
-}
-.playlist-meta {
-  font-size: 13px;
-  color: var(--fg-muted);
-}
+.about p + p { margin-top: 10px; }
 
-/* ── divider ── */
-.divider {
-  height: 1px;
-  background: var(--border);
-  margin: 0 24px;
+h2 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+ol.tracks { list-style: none; counter-reset: n; }
+ol.tracks li {
+  counter-increment: n;
+  display: flex; gap: 12px; align-items: baseline;
+  padding: 9px 0; border-bottom: 1px solid var(--border);
 }
+ol.tracks li::before {
+  content: counter(n); width: 22px; flex-shrink: 0; text-align: right;
+  color: var(--fg-muted); font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.t-name { font-size: 14.5px; font-weight: 600; }
+.t-artist { font-size: 12.5px; color: var(--fg-muted); }
 
-/* ── track list ── */
-.tracklist {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 0;
-}
-
-.track {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 24px;
-  cursor: pointer;
-  border-radius: 0;
-  transition: background .15s;
-  position: relative;
-}
-.track:hover { background: rgba(255,255,255,.04); }
-.track.active { background: var(--accent-dim); }
-
-.track-num {
-  width: 20px;
-  text-align: center;
-  font-size: 14px;
-  color: var(--fg-muted);
-  flex-shrink: 0;
-  font-variant-numeric: tabular-nums;
-}
-.track.active .track-num { display: none; }
-
-/* equalizer animation */
-.eq {
-  display: none;
-  align-items: flex-end;
-  gap: 2px;
-  width: 20px;
-  height: 16px;
-  flex-shrink: 0;
-}
-.track.active .eq { display: flex; }
-.eq-bar {
-  width: 3px;
-  background: var(--accent);
-  border-radius: 1px;
-  animation: eq-bounce var(--d, .8s) ease-in-out infinite alternate;
-}
-.eq-bar:nth-child(1) { --d: .7s; height: 60%; }
-.eq-bar:nth-child(2) { --d: .5s; height: 100%; }
-.eq-bar:nth-child(3) { --d: .9s; height: 40%; }
-.eq-bar:nth-child(4) { --d: .6s; height: 80%; }
-
-@keyframes eq-bounce {
-  from { transform: scaleY(.3); }
-  to   { transform: scaleY(1); }
-}
-
-.track-thumb {
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-.track-thumb img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.track-info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.track-name {
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: color .2s;
-}
-.track.active .track-name { color: var(--accent); }
-.track-artist {
-  font-size: 12.5px;
-  color: var(--fg-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ── sticky Spotify button ── */
 .sticky-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0; right: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  padding: 16px 24px calc(16px + env(safe-area-inset-bottom, 0px));
-  background: linear-gradient(to top, rgba(10,10,10,1) 60%, transparent);
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 24px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, rgba(13,11,9,1) 65%, transparent);
 }
+.cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; max-width: 380px;
+  background: #fff; color: #000;
+  font: 700 15px 'Inter', sans-serif;
+  padding: 15px 28px; border-radius: 50px; border: none;
+  text-decoration: none; cursor: pointer;
+  box-shadow: 0 6px 24px rgba(0,0,0,.5);
+  transition: transform .15s;
+}
+.cta:hover { transform: translateY(-2px); }
+.cta svg { color: #1DB954; }
+.note { font-size: 11.5px; color: var(--fg-muted); text-align: center; }
 
-.spotify-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--accent);
-  color: #000;
-  font-family: 'Inter', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  padding: 15px 36px;
-  border-radius: 50px;
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow: 0 6px 24px rgba(29,185,84,.4);
-  transition: transform .15s, background .15s, box-shadow .15s;
-  width: 100%;
-  max-width: 360px;
-  justify-content: center;
+footer {
+  font-size: 12.5px; color: var(--fg-muted); text-align: center;
+  border-top: 1px solid var(--border); padding-top: 18px;
 }
-.spotify-btn:hover {
-  background: #1ed760;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 32px rgba(29,185,84,.5);
-}
-.spotify-btn:active { transform: scale(.97); }
+footer a { color: var(--fg-muted); }
+footer p + p { margin-top: 6px; }
 
-/* ── mute icon on track rows ── */
-.track-mute {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  color: var(--fg-muted);
-  opacity: 0;
-  transition: opacity .2s, color .2s;
-}
-.track.active .track-mute {
-  opacity: 1;
-  color: var(--accent);
-  animation: mute-pulse 2s ease-in-out infinite;
-}
-@keyframes mute-pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: .55; }
-}
-
-/* mostrar mais */
-.show-more-wrap {
-  display: flex;
-  justify-content: center;
-  padding: 4px 24px 20px;
-}
-.show-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--fg-muted);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  padding: 10px 20px;
-  border-radius: 50px;
-  border: 1px solid var(--border);
-  transition: color .15s, border-color .15s, background .15s;
-}
-.show-more:hover {
-  color: var(--fg);
-  border-color: rgba(255,255,255,.2);
-  background: rgba(255,255,255,.05);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cover-slide, .bg-layer, .eq-bar { transition: none; animation: none; }
-}
+@media (prefers-reduced-motion: reduce) { .cover-slide, .bg-layer { transition: none; } }
 </style>
+</head>
+<body>
 
-<!-- blurred backgrounds -->
 <div id="bgs"></div>
 
-
-<div class="playlist">
-  <!-- header -->
-  <div class="header">
+<main>
+  <header class="header">
     <div class="cover-wrap" id="mainCover"></div>
-    <div class="playlist-info">
-      <div class="playlist-label">Playlist</div>
-      <div class="playlist-title">Sertanejo para o fim de ano 🔥</div>
-      <div class="playlist-meta">30 músicas • Ouça agora no Spotify</div>
-    </div>
-  </div>
+    <div class="brand">Roça Music apresenta</div>
+    <h1>Verãonejo: sertanejo para o fim de ano 🔥</h1>
+    <div class="sub">Playlist no Spotify • <span id="count"></span> músicas</div>
+  </header>
 
-  <div class="divider"></div>
+  <section class="about">
+    <p>A <strong>Roça Music</strong> montou o Verãonejo com os sertanejos que mais estão tocando nas festas de fim de ano: lançamentos, ao vivo e os sucessos que não podem faltar no churrasco e na virada.</p>
+    <p>Esta página mostra as músicas da playlist. Para ouvir, toque no botão abaixo: ele abre a playlist no Spotify (app ou site).</p>
+  </section>
 
-  <!-- track list -->
-  <div class="tracklist" id="tracklist"></div>
+  <section>
+    <h2>Músicas da playlist</h2>
+    <ol class="tracks" id="tracklist"></ol>
+  </section>
 
-  <!-- mostrar mais -->
-  <div class="show-more-wrap">
-    <a class="show-more" id="showMore" href="#">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.371-.721.49-1.101.241-3.021-1.858-6.832-2.278-11.322-1.237-.422.1-.851-.16-.961-.58-.1-.422.16-.851.58-.961 4.91-1.121 9.12-.641 12.521 1.421.38.241.49.721.241 1.101zm1.47-3.27c-.301.459-.921.6-1.381.3-3.46-2.13-8.73-2.75-12.82-1.5-.5.15-1.03-.13-1.18-.62-.15-.5.13-1.03.62-1.18 4.68-1.42 10.491-.73 14.461 1.72.459.3.6.921.3 1.381zm.129-3.4c-4.15-2.46-10.98-2.69-14.941-1.49-.6.18-1.23-.16-1.41-.76-.18-.6.16-1.23.76-1.41C7.86 5.37 15.3 5.64 20.04 8.46c.54.32.72 1.02.4 1.56-.32.541-1.021.721-1.561.4z"/>
-      </svg>
-      Ver playlist completa no Spotify
-    </a>
-  </div>
-</div>
+  <footer>
+    <p>© 2026 Roça Music. Playlist pública hospedada no Spotify.</p>
+    <p>Spotify é marca registrada da Spotify AB. Esta página não é afiliada ao Spotify.</p>
+    <p>As capas exibidas pertencem aos respectivos artistas e gravadoras.</p>
+    <p><a href="privacidade.html">Política de privacidade</a></p>
+  </footer>
+</main>
 
-<!-- sticky bottom bar -->
 <div class="sticky-bar">
-  <a class="spotify-btn" id="cta" href="#" role="button">
+  <a class="cta" id="cta" href="https://open.spotify.com/playlist/6XazLFW7AYapfIUSlSRgi2" rel="noopener">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.371-.721.49-1.101.241-3.021-1.858-6.832-2.278-11.322-1.237-.422.1-.851-.16-.961-.58-.1-.422.16-.851.58-.961 4.91-1.121 9.12-.641 12.521 1.421.38.241.49.721.241 1.101zm1.47-3.27c-.301.459-.921.6-1.381.3-3.46-2.13-8.73-2.75-12.82-1.5-.5.15-1.03-.13-1.18-.62-.15-.5.13-1.03.62-1.18 4.68-1.42 10.491-.73 14.461 1.72.459.3.6.921.3 1.381zm.129-3.4c-4.15-2.46-10.98-2.69-14.941-1.49-.6.18-1.23-.16-1.41-.76-.18-.6.16-1.23.76-1.41C7.86 5.37 15.3 5.64 20.04 8.46c.54.32.72 1.02.4 1.56-.32.541-1.021.721-1.561.4z"/>
     </svg>
-    Ouvir no Spotify
+    Abrir playlist no Spotify
   </a>
+  <div class="note">Você será levado ao Spotify</div>
 </div>
 
 <script>
-const SPOTIFY = 'https://open.spotify.com/playlist/6XazLFW7AYapfIUSlSRgi2?si=a5c46ba99fb24e4d';
+const SPOTIFY = 'https://open.spotify.com/playlist/6XazLFW7AYapfIUSlSRgi2';
 
-const tracks = [
-  { img:'1.jpg', name:'Mega Hair',           artist:'Netto Brito & Luan Pereira',     id:'mega_hair' },
+// capas que alternam no topo (usadas no teste de capa)
+const covers = [
+  { img:'1.jpg', name:'Mega Hair',            artist:'Netto Brito & Luan Pereira',     id:'mega_hair' },
   { img:'2.jpg', name:'Postinho de Gasolina', artist:'João Gustavo & Murilo, Grelo',   id:'postinho_gasolina' },
-  { img:'3.jpg', name:'Flash',               artist:'Hugo e Guilherme & Zé Vaqueiro', id:'flash' },
-  { img:'4.jpg', name:'Pós',                 artist:'Felipe & Rodrigo',               id:'pos' },
+  { img:'3.jpg', name:'Flash',                artist:'Hugo e Guilherme & Zé Vaqueiro', id:'flash' },
+  { img:'4.jpg', name:'Pós',                  artist:'Felipe & Rodrigo',               id:'pos' },
 ];
 
-let cur = 0, timer;
+// lista de músicas da playlist (igual ao Spotify em 20/12/2026)
+const tracks = [
+  ['Pós - Ao Vivo','Felipe e Rodrigo'],
+  ['Mega Hair - Ao Vivo','Netto Brito, Luan Pereira'],
+  ['Postinho de Gasolina','João Gustavo e Murilo, Grelo'],
+  ['Notícia na cidade','Pedro Paulo & Alex, Ana Castela'],
+  ['Cadeira Cativa - Ao Vivo','Zé Neto & Cristiano'],
+  ['Flash - Ao Vivo','Hugo & Guilherme'],
+  ['Roteiro de Casamento','Nilson Neto, Luan Pereira, Roça Music'],
+  ['Plano C - Ao Vivo','Zé Neto & Cristiano'],
+  ['Será Que Foi Saudade?','Wesley & Conrado, Zezé Di Camargo, Roça Music'],
+  ['Réveillon','Heitor & Henrique, Murilo Huff'],
+  ['Um Peão Desse','CountryBeat, Mari Fernandez'],
+  ['Bala Alojada - Ao Vivo','Gusttavo Lima'],
+  ['Deixa A Gente Voar','Rafael Garcez, Nilson Neto'],
+  ['Direitos Iguais - Ao Vivo','Simone Mendes'],
+  ['Eu Te Seguro - Ao Vivo','Panda, MJ Records'],
+  ['Apaga Apaga Apaga - Ao Vivo','Danilo e Davi'],
+  ['Uma Ex - Ao Vivo','Murilo Huff, Jorge'],
+  ['Ignora - Ao Vivo','Felipe e Rodrigo'],
+  ['Digitando','Gustavo Moura & Rafael'],
+  ['Seu Oposto','George Henrique & Rodrigo, Henrique & Juliano'],
+  ['Morena De Goiânia - Ao Vivo','Hugo & Guilherme, Maiara & Maraisa'],
+  ['Whisky Vagabundo - Ao Vivo','Lauana Prado'],
+  ['Meu Amor - Ao Vivo','Henrique & Juliano'],
+  ['Cortando as Br - Ao Vivo','Fiduma & Jeca, Fernando & Sorocaba'],
+  ['Oi, Tudo Bem? - Ao Vivo','Zé Neto & Cristiano'],
+  ['Mulher Nunca Foi Pra Menino - Ao Vivo','Danilo e Davi'],
+  ['Eu Não Sou Terapia - Ao Vivo','Danilo e Davi'],
+  ['Só Com Ela - Ao Vivo','Murilo Huff, Matheus Fernandes'],
+  ['Eu Duvido - Ao Vivo','Guilherme & Benuto, Panda'],
+];
 
-const bgsEl    = document.getElementById('bgs');
-const coverEl  = document.getElementById('mainCover');
-const listEl   = document.getElementById('tracklist');
+const bgsEl   = document.getElementById('bgs');
+const coverEl = document.getElementById('mainCover');
+const listEl  = document.getElementById('tracklist');
+document.getElementById('count').textContent = tracks.length;
 
-// Build blurred bg layers
-tracks.forEach((t, i) => {
+covers.forEach((c, i) => {
   const bg = document.createElement('div');
   bg.className = 'bg-layer' + (i === 0 ? ' on' : '');
-  bg.style.backgroundImage = `url('${t.img}')`;
+  bg.style.backgroundImage = `url('${c.img}')`;
   bgsEl.appendChild(bg);
-});
 
-// Build main cover slides
-tracks.forEach((t, i) => {
   const sl = document.createElement('div');
   sl.className = 'cover-slide' + (i === 0 ? ' on' : '');
-  sl.innerHTML = `<img src="${t.img}" alt="${t.name}" loading="${i===0?'eager':'lazy'}">`;
+  sl.innerHTML = `<img src="${c.img}" alt="Capa de ${c.name} — ${c.artist}" loading="${i===0?'eager':'lazy'}">`;
   coverEl.appendChild(sl);
 });
 
-// Build track rows
-tracks.forEach((t, i) => {
-  const row = document.createElement('div');
-  row.className = 'track' + (i === 0 ? ' active' : '');
-  row.innerHTML = `
-    <div class="track-num">${i + 1}</div>
-    <div class="eq">
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-      <div class="eq-bar"></div>
-    </div>
-    <div class="track-thumb">
-      <img src="${t.img}" alt="${t.name}" loading="lazy">
-    </div>
-    <div class="track-info">
-      <div class="track-name">${t.name}</div>
-      <div class="track-artist">${t.artist}</div>
-    </div>
-    <div class="track-mute" aria-label="Ouvir no Spotify">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M3.63 3.63a.996.996 0 000 1.41L7.29 8.7 7 9H4c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h3l3.29 3.29c.63.63 1.71.18 1.71-.71v-4.17l4.18 4.18c-.49.37-1.02.68-1.6.91-.36.15-.58.53-.58.92 0 .72.73 1.18 1.39.91.8-.33 1.55-.77 2.22-1.31l1.34 1.34a.996.996 0 101.41-1.41L5.05 3.63c-.39-.39-1.02-.39-1.42 0zM19 12c0 .82-.15 1.61-.41 2.34l1.53 1.53c.56-1.17.88-2.48.88-3.87 0-3.83-2.4-7.11-5.78-8.4-.59-.23-1.22.23-1.22.86v.19c0 .38.25.71.61.85C17.18 6.54 19 9.06 19 12zm-8.71-6.29l-.17.17L12 7.76V6.41c0-.89-1.08-1.33-1.71-.7zM16.5 12A4.5 4.5 0 0014 7.97v1.79l2.48 2.48c.01-.08.02-.16.02-.24z"/>
-      </svg>
-    </div>
-  `;
-  row.addEventListener('click', () => fireSpotify(t));
-  listEl.appendChild(row);
+tracks.forEach(([name, artist]) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<div><div class="t-name"></div><div class="t-artist"></div></div>`;
+  li.querySelector('.t-name').textContent = name;
+  li.querySelector('.t-artist').textContent = artist;
+  listEl.appendChild(li);
 });
 
-function goTo(idx, reset) {
+let cur = 0;
+setInterval(() => {
   const slides = coverEl.querySelectorAll('.cover-slide');
   const bgs    = bgsEl.querySelectorAll('.bg-layer');
-  const rows   = listEl.querySelectorAll('.track');
+  slides[cur].classList.remove('on'); bgs[cur].classList.remove('on');
+  cur = (cur + 1) % covers.length;
+  slides[cur].classList.add('on'); bgs[cur].classList.add('on');
+}, 4500);
 
-  slides[cur].classList.remove('on');
-  bgs[cur].classList.remove('on');
-  rows[cur].classList.remove('active');
-
-  cur = idx;
-  slides[cur].classList.add('on');
-  bgs[cur].classList.add('on');
-  rows[cur].classList.add('active');
-
-  // scroll active row into view gently
-  rows[cur].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-  if (reset) { clearInterval(timer); timer = setInterval(next, 4500); }
-}
-
-function next() { goTo((cur + 1) % tracks.length); }
-
-timer = setInterval(next, 4500);
-
-function fireSpotify(t) {
+// clique no botão: registra no pixel e abre o Spotify
+document.getElementById('cta').addEventListener('click', e => {
+  e.preventDefault();
+  const c = covers[cur];
   if (typeof fbq === 'function') {
     fbq('trackCustom', 'SpotifyClick', {
-      cover_id:    t.id,
-      cover_name:  t.name,
-      cover_index: tracks.indexOf(t) + 1,
-      artist:      t.artist,
+      cover_id: c.id, cover_name: c.name, cover_index: cur + 1, artist: c.artist,
     });
   }
   setTimeout(() => { window.location.href = SPOTIFY; }, 350);
-}
-
-// Botão principal
-document.getElementById('cta').addEventListener('click', e => {
-  e.preventDefault();
-  fireSpotify(tracks[cur]);
-});
-
-// Botão "mostrar mais"
-document.getElementById('showMore').addEventListener('click', e => {
-  e.preventDefault();
-  fireSpotify(tracks[cur]);
 });
 </script>
+</body>
+</html>
